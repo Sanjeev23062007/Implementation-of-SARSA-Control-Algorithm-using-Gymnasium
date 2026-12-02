@@ -12,7 +12,11 @@ Implement the SARSA control algorithm using the Gymnasium `FrozenLake-v1` enviro
 
 
 ## Software Requirements
-
+- Python 3.x
+- Gymnasium
+- NumPy
+- Matplotlib
+- Jupyter Notebook / JupyterLab / Google Colab / VS Code
 
 
 ## Environment Description
@@ -85,6 +89,38 @@ $$
 
 ## Algorithm
 
+Initialize the FrozenLake-v1 environment.
+
+Get the number of states and possible actions.
+
+Initialize the Q-table with zeros.
+
+Set the learning parameters:
+
+Learning rate α
+
+Discount factor γ
+
+Exploration rate ε
+
+Select an initial state and choose an action using the epsilon-greedy policy.
+
+Perform the selected action in the environment.
+
+Observe the next state and reward.
+
+If the episode is completed, update the Q-value using the received reward.
+
+Otherwise, select the next action using the epsilon-greedy policy.
+
+Update the Q-value using the SARSA equation:
+
+Q(S,A) = Q(S,A) + α[R + γQ(S',A') - Q(S,A)]
+11. Move to the next state and action.
+12. Reduce epsilon gradually to decrease exploration.
+13. Repeat the process for the specified number of episodes.
+14. Calculate the learned policy and plot the learning curve.
+
 
 ## Python Program
 
@@ -93,7 +129,41 @@ $$
 # -------------------------------------------------
 # SARSA Training
 # -------------------------------------------------
-# Write your code here
+# -------------------------------------------------
+# SARSA Training
+# -------------------------------------------------
+
+rewards_all_episodes = []
+
+for episode in range(num_episodes):
+    state, info = env.reset()
+    action = epsilon_greedy_action(state, epsilon)
+    total_reward = 0
+
+    for step in range(max_steps_per_episode):
+        next_state, reward, terminated, truncated, info = env.step(action)
+        total_reward += reward
+
+        if terminated or truncated:
+            q_table[state, action] += alpha * (
+                reward - q_table[state, action]
+            )
+            break
+
+        next_action = epsilon_greedy_action(next_state, epsilon)
+
+        td_target = reward + gamma * q_table[next_state, next_action]
+        td_error = td_target - q_table[state, action]
+
+        q_table[state, action] += alpha * td_error
+
+        state = next_state
+        action = next_action
+
+    epsilon = max(epsilon_min, epsilon * epsilon_decay)
+    rewards_all_episodes.append(total_reward)
+
+print("Training completed.")
 
 
 
@@ -143,19 +213,23 @@ Average reward over last 1000 episodes: 0.934
 ---
 
 ## Result
-```text
 
 
+The SARSA algorithm was successfully trained using the FrozenLake-v1 environment.
+The average reward increased gradually from a low value and reached approximately
+0.9 after sufficient training. The learning curve became stable at a high reward,
+showing that the agent learned an effective policy for reaching the goal.
 
-```
 
 ---
 
 ## Inference
-```text
+
+The results show that SARSA successfully learned the optimal action policy through
+continuous interaction with the environment. The increasing average reward
+indicates that the agent improved its decision-making over time and learned to
+reach the goal while avoiding the holes.
 
 
-
-```
 ---
 
