@@ -135,11 +135,10 @@ R R D L
 L R R L
 
 Average reward over last 1000 episodes: 0.934
-
+```
 <img width="1114" height="615" alt="image" src="https://github.com/user-attachments/assets/fa1c484e-16ab-42dd-9465-de247a6c7f42" />
 
 
-```
 
 ---
 
